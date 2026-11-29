@@ -40,12 +40,12 @@ export default function Navbar() {
       <div className="bg-primary text-primary-foreground text-xs sm:text-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-9 py-1.5 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-medium">
-              সরকার অনুমোদিত রিক্রুটিং এজেন্সি · লাইসেন্স {COMPANY_INFO.licenseNo}
-            </span>
-            <span className="hidden xl:inline text-primary-foreground/50">|</span>
-            <span className="hidden xl:inline font-semibold text-accent">
+            <span className="font-bold text-accent">
               {COMPANY_INFO.name}
+            </span>
+            <span className="text-primary-foreground/50">·</span>
+            <span className="font-medium">
+              সরকার অনুমোদিত · লাইসেন্স {COMPANY_INFO.licenseNo}
             </span>
           </div>
 
