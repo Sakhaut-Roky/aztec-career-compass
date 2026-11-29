@@ -2,7 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
+  Bot,
   CheckCircle2,
   ExternalLink,
   MessageCircle,
@@ -53,14 +55,18 @@ function renderFormattedText(text: string) {
 }
 
 export default function AztecAiChatbot() {
+  const pathname = usePathname();
   const {
     jobs,
     chatOpen,
     chatSeedPrompt,
+    openAiChat,
     closeAiChat,
     clearChatSeedPrompt,
     addAiLead,
   } = useAztecStore();
+
+  const isAdminRoute = pathname.startsWith("/admin");
 
   const [messages, setMessages] = useState<AiChatMessage[]>([INITIAL_WELCOME]);
   const [counselingState, setCounselingState] = useState<CounselingState>({ stage: "country" });
@@ -196,7 +202,34 @@ export default function AztecAiChatbot() {
     `আসসালামু আলাইকুম AZTEC! AI চ্যাট থেকে যোগাযোগ করছি:\nদেশ: ${counselingState.countryLabel || "-"}\nকাজ: ${counselingState.roleLabel || "-"}\nবয়স: ${counselingState.age || "-"}\nপাসপোর্ট: ${counselingState.hasPassport || "-"}`
   )}`;
 
-  if (!chatOpen) return null;
+  if (!chatOpen) {
+    if (isAdminRoute) return null;
+    return (
+      <button
+        type="button"
+        onClick={() => openAiChat()}
+        aria-label="AZTEC AI Counselor খুলুন"
+        className="hidden md:flex fixed bottom-5 right-5 z-50 items-center gap-3 pl-3.5 pr-5 py-3 rounded-sm bg-primary hover:bg-primary/95 text-primary-foreground border border-accent/60 shadow-xl transition-all hover:-translate-y-0.5 cursor-pointer no-print"
+      >
+        <span className="relative flex size-9 items-center justify-center rounded-sm bg-accent text-accent-foreground shrink-0">
+          <Bot className="size-5" />
+          <span className="absolute -top-1 -right-1 flex size-2.5">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full size-2.5 bg-emerald-500 border border-primary" />
+          </span>
+        </span>
+        <span className="text-left leading-tight">
+          <span className="text-sm font-bold flex items-center gap-1.5">
+            <span>AZTEC AI Counselor</span>
+            <Sparkles className="size-3.5 text-accent" />
+          </span>
+          <span className="block text-[11px] text-primary-foreground/85 mt-0.5">
+            বাংলায় ফ্রি চাকরি পরামর্শ নিন
+          </span>
+        </span>
+      </button>
+    );
+  }
 
   return (
     <div
